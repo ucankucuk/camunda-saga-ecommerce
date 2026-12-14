@@ -3,8 +3,8 @@ syntax = "proto3";
 package saga.common.v1;
 
 option java_multiple_files = true;
-option java_package = "io.github.ucankucuk.saga.contracts.common.v1";
 option java_outer_classname = "TypesProto";
+option java_package = "io.github.ucankucuk.saga.contracts.common.v1";
 
 // An amount of money. Amounts are integers in the minor unit of the currency
 // (for example cents) to avoid floating point rounding errors.

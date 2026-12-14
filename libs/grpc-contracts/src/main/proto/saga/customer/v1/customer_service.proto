@@ -5,8 +5,8 @@ package saga.customer.v1;
 import "saga/common/v1/types.proto";
 
 option java_multiple_files = true;
-option java_package = "io.github.ucankucuk.saga.contracts.customer.v1";
 option java_outer_classname = "CustomerServiceProto";
+option java_package = "io.github.ucankucuk.saga.contracts.customer.v1";
 
 // Read-only access to customer data for other services.
 // Implemented by customer-service, used by order-service when an order is placed.

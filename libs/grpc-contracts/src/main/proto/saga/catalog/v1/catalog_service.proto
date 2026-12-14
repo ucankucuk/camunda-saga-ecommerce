@@ -5,8 +5,8 @@ package saga.catalog.v1;
 import "saga/common/v1/types.proto";
 
 option java_multiple_files = true;
-option java_package = "io.github.ucankucuk.saga.contracts.catalog.v1";
 option java_outer_classname = "CatalogServiceProto";
+option java_package = "io.github.ucankucuk.saga.contracts.catalog.v1";
 
 // Read-only access to the product catalog for other services.
 // Implemented by catalog-service, used by order-service when an order is placed.

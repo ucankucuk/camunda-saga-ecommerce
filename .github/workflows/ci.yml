@@ -42,6 +42,39 @@ jobs:
             **/target/site/jacoco/
           retention-days: 7
 
+  contracts:
+    name: Lint gRPC contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Breaking-change detection needs contracts on the base branch to compare against.
+      - name: Check whether the base branch has contracts
+        id: base
+        if: github.event_name == 'pull_request'
+        run: |
+          if git cat-file -e "origin/${{ github.base_ref }}:libs/grpc-contracts/buf.yaml" 2>/dev/null; then
+            echo "has_contracts=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_contracts=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Lint, check formatting and check for breaking changes
+        uses: bufbuild/buf-action@v1
+        with:
+          input: libs/grpc-contracts
+          lint: true
+          format: true
+          breaking: ${{ steps.base.outputs.has_contracts == 'true' }}
+          breaking_against: ${{ github.event.repository.clone_url }}#branch=${{ github.base_ref }},subdir=libs/grpc-contracts
+          push: false
+
   compose:
     name: Validate Docker Compose
     runs-on: ubuntu-latest
