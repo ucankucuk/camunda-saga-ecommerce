@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package saga.customer.v1;
+
+import "saga/common/v1/types.proto";
+
+option java_multiple_files = true;
+option java_package = "io.github.ucankucuk.saga.contracts.customer.v1";
+option java_outer_classname = "CustomerServiceProto";
+
+// Read-only access to customer data for other services.
+// Implemented by customer-service, used by order-service when an order is placed.
+service CustomerService {
+  // Returns a customer. Fails with NOT_FOUND if the customer does not exist.
+  rpc GetCustomer(GetCustomerRequest) returns (GetCustomerResponse);
+}
+
+message GetCustomerRequest {
+  string customer_id = 1;
+}
+
+message GetCustomerResponse {
+  Customer customer = 1;
+}
+
+message Customer {
+  string customer_id = 1;
+  string full_name = 2;
+  string email = 3;
+  saga.common.v1.PostalAddress shipping_address = 4;
+  saga.common.v1.Money available_credit = 5;
+  CustomerStatus status = 6;
+}
+
+enum CustomerStatus {
+  CUSTOMER_STATUS_UNSPECIFIED = 0;
+  CUSTOMER_STATUS_ACTIVE = 1;
+  CUSTOMER_STATUS_BLOCKED = 2;
+}
