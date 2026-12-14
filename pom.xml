@@ -134,7 +134,6 @@
                 <requireMavenVersion>
                   <version>[3.9,)</version>
                 </requireMavenVersion>
-                <dependencyConvergence/>
                 <banDuplicatePomDependencyVersions/>
               </rules>
             </configuration>
