@@ -12,3 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 1 (foundation): project vision and roadmap, Maven multi-module build on Java 25 and
   Spring Boot 4.2, skeletons of all services, Docker Compose stack (Camunda 8, PostgreSQL, Kafka),
   quality gates, CI and repository standards.
+- gRPC for internal service-to-service queries (ADR-0008): `grpc-contracts` module with versioned
+  Protocol Buffers contracts, gRPC servers with health and reflection in catalog-service and
+  customer-service, and buf lint and breaking-change checks in CI.
+
+### Changed
+
+- The Maven Enforcer no longer runs the dependency convergence rule.

@@ -21,6 +21,7 @@ was built and **why** (see `docs/phases`).
 | Workflow / Saga orchestrator | Camunda 8 self-managed (Zeebe, Operate, Tasklist) | 8.10.x |
 | Database | PostgreSQL, one database per service | 18 |
 | Schema migrations | Flyway | managed by Spring Boot |
+| Internal RPC | gRPC + Protocol Buffers (Spring Boot gRPC), buf | grpc-java 1.84 |
 | Messaging | Apache Kafka (KRaft, no ZooKeeper) | 4.4 |
 | Change data capture | Debezium (Kafka Connect) | Phase 5 |
 | Identity | Keycloak (OAuth2 / OIDC, JWT) | Phase 6 |
@@ -38,8 +39,8 @@ was built and **why** (see `docs/phases`).
 | `payment-service` | Payment authorization / refund | 8083 |
 | `shipping-service` | Shipment scheduling / cancellation | 8084 |
 | `notification-service` | Customer notifications, reacts to domain events (choreography) | 8085 |
-| `customer-service` | Customer profile, addresses, credit limit | 8087 |
-| `catalog-service` | Products and prices | 8088 |
+| `customer-service` | Customer profile, addresses, credit limit | 8087 (gRPC 9087) |
+| `catalog-service` | Products and prices | 8088 (gRPC 9088) |
 
 Infrastructure ports: Camunda REST and web apps `8080`, Zeebe gRPC `26500`, Camunda management
 `9600`, PostgreSQL `5432`, Kafka `9092`, Kafka UI `8090`.
@@ -74,6 +75,8 @@ failed jobs, handles timeouts and makes every running and completed instance vis
 | Kafka and choreography | Compare event-driven choreography with orchestration | 5 |
 | Resilience4j | Retry, circuit breaker, timeout, bulkhead | 4 |
 | API Gateway | Single entry point, cross-cutting concerns | 6 |
+| gRPC + Protocol Buffers | Typed, versioned internal contracts; REST stays at the edge | 1, 2 |
+| buf (lint, breaking-change detection) | Contract compatibility checked in CI | 1, 8 |
 | Keycloak (OAuth2/JWT) | Authentication and authorization between services | 6 |
 | OpenTelemetry + Grafana stack | Distributed tracing, metrics, logs | 7 |
 | Testcontainers + Camunda Process Test | Real infrastructure in tests, saga tests | 1, 3, 8 |
@@ -97,7 +100,9 @@ which phase each commit delivered. Each phase also adds a learning guide under `
 
 ### Phase 2: Domain model and APIs
 - DDD aggregates per service (Order, StockItem, Payment, Shipment, Customer, Product)
-- REST APIs documented with OpenAPI (springdoc)
+- REST APIs documented with OpenAPI (springdoc) for clients
+- gRPC query APIs (`CatalogService`, `CustomerService`) implemented; `order-service` calls them with
+  deadlines and maps gRPC status codes to domain errors
 - Flyway migrations for the domain tables, persistence adapters
 - Global error handling with RFC 9457 Problem Details
 
@@ -128,7 +133,7 @@ which phase each commit delivered. Each phase also adds a learning guide under `
 - Correlating a process instance with traces
 
 ### Phase 8: Test strategy and quality
-- Spring Cloud Contract between consumer and provider services
+- Spring Cloud Contract for REST APIs, buf breaking-change detection for gRPC contracts
 - End-to-end saga test with Testcontainers
 - SonarCloud analysis and coverage reporting, CodeQL
 

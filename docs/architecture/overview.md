@@ -39,8 +39,8 @@ flowchart TB
 
     subgraph services[Services]
         order[order-service :8081<br/>owns checkout BPMN]
-        customer[customer-service :8087]
-        catalog[catalog-service :8088]
+        customer[customer-service :8087<br/>gRPC :9087]
+        catalog[catalog-service :8088<br/>gRPC :9088]
         inventory[inventory-service :8082]
         payment[payment-service :8083]
         shipping[shipping-service :8084]
@@ -59,6 +59,7 @@ flowchart TB
 
     client --> gw
     gw --> order & customer & catalog & inventory & payment & shipping
+    order -- gRPC queries --> customer & catalog
 
     order -- deploys process,<br/>starts instances --> zeebe
     order & customer & inventory & payment & shipping -- job workers --> zeebe
@@ -73,7 +74,8 @@ flowchart TB
 
 | Interaction | Style | Technology |
 |---|---|---|
-| Client to services | Synchronous request/response | HTTP through the API gateway |
+| Client to services | Synchronous request/response | REST/JSON through the API gateway |
+| Service to service queries | Synchronous RPC | gRPC + Protocol Buffers (`libs/grpc-contracts`) |
 | Saga steps and compensations | Orchestration, asynchronous jobs | Zeebe job workers (gRPC) |
 | Domain events to interested services | Choreography, publish/subscribe | Kafka, transactional outbox, Debezium |
 | Service data | Private to each service | PostgreSQL database per service |
