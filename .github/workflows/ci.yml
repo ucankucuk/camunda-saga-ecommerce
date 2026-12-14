@@ -74,6 +74,8 @@ jobs:
           breaking: ${{ steps.base.outputs.has_contracts == 'true' }}
           breaking_against: ${{ github.event.repository.clone_url }}#branch=${{ github.base_ref }},subdir=libs/grpc-contracts
           push: false
+          # The job token is read-only, so results stay in the job summary instead of a PR comment
+          pr_comment: false
 
   compose:
     name: Validate Docker Compose
