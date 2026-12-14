@@ -1,0 +1,49 @@
+name: Bug report
+description: Report something that does not work as expected
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the stack with `make infra-up`
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - api-gateway
+        - order-service
+        - inventory-service
+        - payment-service
+        - shipping-service
+        - notification-service
+        - customer-service
+        - catalog-service
+        - infrastructure (Docker Compose)
+        - build / CI
+        - documentation
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

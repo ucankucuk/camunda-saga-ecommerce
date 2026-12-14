@@ -1,0 +1,30 @@
+# Configuration of the Camunda 8 orchestration cluster for local development.
+# Based on the official Camunda 8.10 Docker Compose distribution (H2 secondary storage).
+camunda:
+  system:
+    cpu-thread-count: "3"
+    io-thread-count: "3"
+  security:
+    authentication:
+      method: "basic"
+      # The REST and gRPC APIs accept unauthenticated calls locally; secured in phase 6.
+      unprotectedApi: true
+    authorizations:
+      enabled: false
+    initialization:
+      users:
+        - username: "demo"
+          password: "demo"
+          name: "Demo User"
+          email: "demo@example.com"
+      defaultRoles.admin.users:
+        - "demo"
+  data:
+    secondary-storage:
+      type: rdbms
+      rdbms:
+        url: jdbc:h2:file:./camunda-data/h2db
+        username: sa
+        password:
+        flushInterval: PT0.5S
+        queueSize: 1000
