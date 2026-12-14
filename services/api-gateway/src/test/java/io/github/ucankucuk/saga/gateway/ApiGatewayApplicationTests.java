@@ -15,7 +15,11 @@ class ApiGatewayApplicationTests {
 
     @Test
     void routesToEveryServiceAreRegistered() {
-        var routeIds = routeLocator.getRoutes().map(route -> route.getId()).collectList().block();
+        var routeIds = routeLocator
+                .getRoutes()
+                .map(route -> route.getId())
+                .collectList()
+                .block();
 
         assertThat(routeIds)
                 .containsExactlyInAnyOrder(

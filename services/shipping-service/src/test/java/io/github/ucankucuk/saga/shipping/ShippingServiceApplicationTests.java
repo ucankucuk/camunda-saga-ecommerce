@@ -17,8 +17,8 @@ class ShippingServiceApplicationTests {
 
     @Test
     void contextLoadsAndFlywayAppliesBaseline() {
-        String owner = jdbcTemplate.queryForObject(
-                "SELECT value FROM service_metadata WHERE key = 'owner'", String.class);
+        String owner =
+                jdbcTemplate.queryForObject("SELECT value FROM service_metadata WHERE key = 'owner'", String.class);
 
         assertThat(owner).isEqualTo("shipping-service");
     }
