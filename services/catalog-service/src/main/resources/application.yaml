@@ -14,6 +14,14 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+  grpc:
+    server:
+      # Internal API for other services (ADR-0008); HTTP port + 1000
+      port: ${GRPC_PORT:9088}
+      health:
+        enabled: true
+      reflection:
+        enabled: true
 
 server:
   port: ${SERVER_PORT:8088}
