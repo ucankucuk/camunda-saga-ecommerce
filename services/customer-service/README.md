@@ -4,7 +4,8 @@ Manages customer profiles, addresses and credit limits.
 
 | | |
 |---|---|
-| Port | `8087` |
+| HTTP port | `8087` |
+| gRPC port | `9087` (`saga.customer.v1.CustomerService`, health, reflection) |
 | Database | `customer_db` (user `customer_service`) |
 | API docs | <http://localhost:8087/swagger-ui.html> |
 | Health | <http://localhost:8087/actuator/health> |
@@ -25,7 +26,7 @@ io.github.ucankucuk.saga.customer
 ├── domain        # aggregates, value objects, domain events (plain Java)
 ├── application   # use cases and ports
 ├── adapter
-│   ├── in        # REST controllers, Camunda job workers, consumers
+│   ├── in        # REST controllers, gRPC services, Camunda job workers, consumers
 │   └── out       # persistence, messaging, external clients
 └── config        # Spring wiring
 ```

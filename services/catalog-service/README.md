@@ -4,7 +4,8 @@ Manages products and prices.
 
 | | |
 |---|---|
-| Port | `8088` |
+| HTTP port | `8088` |
+| gRPC port | `9088` (`saga.catalog.v1.CatalogService`, health, reflection) |
 | Database | `catalog_db` (user `catalog_service`) |
 | API docs | <http://localhost:8088/swagger-ui.html> |
 | Health | <http://localhost:8088/actuator/health> |
@@ -25,7 +26,7 @@ io.github.ucankucuk.saga.catalog
 ├── domain        # aggregates, value objects, domain events (plain Java)
 ├── application   # use cases and ports
 ├── adapter
-│   ├── in        # REST controllers, Camunda job workers, consumers
+│   ├── in        # REST controllers, gRPC services, Camunda job workers, consumers
 │   └── out       # persistence, messaging, external clients
 └── config        # Spring wiring
 ```

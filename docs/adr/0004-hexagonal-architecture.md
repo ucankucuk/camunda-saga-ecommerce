@@ -19,8 +19,8 @@ Structure each service as **ports and adapters** (hexagonal architecture), combi
 ├── domain        aggregates, value objects, domain events (plain Java)
 ├── application   use cases (inbound ports) and the outbound ports they need
 ├── adapter
-│   ├── in        REST controllers, Camunda job workers, Kafka consumers
-│   └── out       JPA repositories, outbox, clients of other services
+│   ├── in        REST controllers, gRPC services, Camunda job workers, Kafka consumers
+│   └── out       JPA repositories, outbox, gRPC clients of other services
 └── config        Spring configuration
 ```
 

@@ -12,8 +12,9 @@ services** without distributed transactions. The checkout is an **orchestrated s
 production system needs: transactional outbox, change data capture, idempotent consumers,
 resilience, observability, security and automated testing.
 
-> **Status:** Phase 1 (foundation) of the [roadmap](docs/project-plan.md). Services are scaffolded
-> and the infrastructure runs locally; the saga arrives in phase 3.
+> **Status:** Phase 1 (foundation) of the [roadmap](docs/project-plan.md) is done. Services are
+> scaffolded, the infrastructure runs locally and the internal gRPC contracts are in place; the saga
+> arrives in phase 3.
 
 ## Architecture
 
@@ -21,6 +22,8 @@ resilience, observability, security and automated testing.
 flowchart LR
     client([Client]) --> gw[API Gateway]
     gw --> order[Order]
+    order -- gRPC --> customer
+    order -- gRPC --> catalog[Catalog]
     order -- starts saga --> zeebe[(Camunda 8 / Zeebe)]
     zeebe -- jobs --> customer[Customer]
     zeebe -- jobs --> inventory[Inventory]
@@ -30,6 +33,8 @@ flowchart LR
     kafka -.-> notification[Notification]
 ```
 
+Clients use REST/JSON through the gateway, services query each other over gRPC, the saga drives
+participants through Zeebe jobs, and domain events flow through Kafka ([ADR-0008](docs/adr/0008-communication-styles-rest-grpc-zeebe-kafka.md)).
 Each service owns its PostgreSQL database. More detail: [architecture overview](docs/architecture/overview.md)
 and [architecture decision records](docs/adr/README.md).
 
@@ -41,12 +46,13 @@ and [architecture decision records](docs/adr/README.md).
 | [payment-service](services/payment-service) | Payment authorization and refund | 8083 |
 | [shipping-service](services/shipping-service) | Shipment scheduling and cancellation | 8084 |
 | [notification-service](services/notification-service) | Customer notifications from domain events | 8085 |
-| [customer-service](services/customer-service) | Customer profiles and credit limits | 8087 |
-| [catalog-service](services/catalog-service) | Products and prices | 8088 |
+| [customer-service](services/customer-service) | Customer profiles and credit limits | 8087, gRPC 9087 |
+| [catalog-service](services/catalog-service) | Products and prices | 8088, gRPC 9088 |
 
 ## Tech stack
 
-Java 25 · Spring Boot 4.2 · Spring Cloud Gateway · Camunda 8.10 (Zeebe, Operate, Tasklist) ·
+Java 25 · Spring Boot 4.2 · Spring Cloud Gateway · gRPC + Protocol Buffers (buf) ·
+Camunda 8.10 (Zeebe, Operate, Tasklist) ·
 PostgreSQL 18 · Flyway · Apache Kafka 4.4 (KRaft) · Testcontainers · ArchUnit · Spotless ·
 Checkstyle · JaCoCo · GitHub Actions · Docker Compose
 
@@ -82,7 +88,7 @@ Run `make help` for all shortcuts.
 
 ```
 ├── services/              one directory per Spring Boot application
-├── libs/                  shared technical libraries (architecture rules)
+├── libs/                  shared libraries (architecture rules, gRPC contracts)
 ├── infra/docker-compose/  local infrastructure
 ├── config/                build tool configuration (Checkstyle)
 └── docs/
@@ -97,7 +103,7 @@ Run `make help` for all shortcuts.
 
 | Phase | Topic | Status |
 |---|---|---|
-| 1 | Foundation: build, services, infrastructure, CI, standards | In progress |
+| 1 | Foundation: build, services, infrastructure, CI, standards, gRPC contracts | Done |
 | 2 | Domain model and REST APIs | Planned |
 | 3 | Checkout saga, happy path | Planned |
 | 4 | Compensation, failure handling, resilience | Planned |

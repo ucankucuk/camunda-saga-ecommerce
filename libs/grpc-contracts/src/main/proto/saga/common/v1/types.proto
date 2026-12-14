@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package saga.common.v1;
+
+option java_multiple_files = true;
+option java_outer_classname = "TypesProto";
+option java_package = "io.github.ucankucuk.saga.contracts.common.v1";
+
+// An amount of money. Amounts are integers in the minor unit of the currency
+// (for example cents) to avoid floating point rounding errors.
+message Money {
+  // ISO 4217 currency code, for example "EUR" or "TRY".
+  string currency_code = 1;
+  // Amount in the minor unit, for example 1999 for 19.99.
+  int64 amount_minor = 2;
+}
+
+// A postal address used for shipping.
+message PostalAddress {
+  string recipient = 1;
+  string street = 2;
+  string city = 3;
+  string postal_code = 4;
+  // ISO 3166-1 alpha-2 country code, for example "TR".
+  string country_code = 5;
+}

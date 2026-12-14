@@ -12,6 +12,8 @@ updates:
         patterns: ["org.springframework*", "io.spring*"]
       camunda:
         patterns: ["io.camunda*"]
+      grpc:
+        patterns: ["io.grpc*", "com.google.protobuf*"]
       test:
         patterns: ["org.testcontainers*", "com.tngtech.archunit*", "org.junit*"]
       build-plugins:

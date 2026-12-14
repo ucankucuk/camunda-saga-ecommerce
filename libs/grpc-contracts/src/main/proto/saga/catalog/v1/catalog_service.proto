@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package saga.catalog.v1;
+
+import "saga/common/v1/types.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "CatalogServiceProto";
+option java_package = "io.github.ucankucuk.saga.contracts.catalog.v1";
+
+// Read-only access to the product catalog for other services.
+// Implemented by catalog-service, used by order-service when an order is placed.
+service CatalogService {
+  // Returns the products with the given IDs. Unknown IDs are reported in `missing_product_ids`.
+  rpc GetProducts(GetProductsRequest) returns (GetProductsResponse);
+}
+
+message GetProductsRequest {
+  repeated string product_ids = 1;
+}
+
+message GetProductsResponse {
+  repeated Product products = 1;
+  repeated string missing_product_ids = 2;
+}
+
+message Product {
+  string product_id = 1;
+  string sku = 2;
+  string name = 3;
+  saga.common.v1.Money unit_price = 4;
+  bool active = 5;
+}

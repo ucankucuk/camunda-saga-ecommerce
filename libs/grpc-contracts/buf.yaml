@@ -1,0 +1,11 @@
+# buf configuration: linting and breaking-change detection for the gRPC contracts.
+# https://buf.build/docs/configuration/v2/buf-yaml
+version: v2
+modules:
+  - path: src/main/proto
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

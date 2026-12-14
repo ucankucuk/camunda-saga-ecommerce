@@ -9,5 +9,6 @@
 | [0005](0005-maven-multi-module-monorepo.md) | Maven multi-module monorepo | Accepted |
 | [0006](0006-local-runtime-with-docker-compose.md) | Self-managed Camunda 8 and infrastructure with Docker Compose | Accepted |
 | [0007](0007-job-workers-in-participant-services.md) | Job workers live in the participant services | Accepted |
+| [0008](0008-communication-styles-rest-grpc-zeebe-kafka.md) | REST at the edge, gRPC between services | Accepted |
 
 New decisions start from [template.md](template.md).
