@@ -6,7 +6,7 @@ import org.springframework.grpc.server.lifecycle.GrpcServerStartedEvent;
 
 /** Remembers the port the gRPC server bound to when it is started on a random port. */
 @TestComponent
-class GrpcServerPortListener {
+public class GrpcServerPortListener {
 
     private volatile int port = -1;
 
@@ -15,7 +15,7 @@ class GrpcServerPortListener {
         this.port = event.getPort();
     }
 
-    int port() {
+    public int port() {
         return port;
     }
 }
