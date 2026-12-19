@@ -14,8 +14,11 @@ target/
 .classpath
 .settings/
 .factorypath
-bin/
-out/
+# IDE output folders, anchored so that packages named 'out' (hexagonal outbound ports/adapters) are not ignored
+/bin/
+/out/
+*/*/bin/
+*/*/out/
 
 # OS
 .DS_Store
