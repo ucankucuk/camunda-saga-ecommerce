@@ -18,7 +18,10 @@ classes and gRPC stubs generated from them during the Maven build.
   ```bash
   cd libs/grpc-contracts
   buf lint
-  buf breaking --against '../../.git#branch=main,subdir=libs/grpc-contracts'
+  # buf cannot read this repository as a git input (SHA-256 object format), so export main first
+  rm -rf /tmp/contracts-main && mkdir -p /tmp/contracts-main
+  git archive origin/main libs/grpc-contracts | tar -x -C /tmp/contracts-main
+  buf breaking --against /tmp/contracts-main/libs/grpc-contracts
   ```
 - Shared value types (`Money`, `PostalAddress`) live in `saga.common.v1`. Money is an integer amount in
   the minor currency unit, never a floating point number.
