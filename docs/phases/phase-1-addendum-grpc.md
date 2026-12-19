@@ -131,8 +131,14 @@ buf lint
 buf format -d
 ```
 
-Then rename a field number in `catalog_service.proto` and run
-`buf breaking --against '../../.git#branch=main,subdir=libs/grpc-contracts'`.
+Then change a field number in `catalog_service.proto` and compare with `main` (exported first, because
+buf cannot read this repository's SHA-256 git objects directly):
+
+```bash
+rm -rf /tmp/contracts-main && mkdir -p /tmp/contracts-main
+git archive origin/main libs/grpc-contracts | tar -x -C /tmp/contracts-main
+buf breaking --against /tmp/contracts-main/libs/grpc-contracts
+```
 
 ## What you should understand now
 
