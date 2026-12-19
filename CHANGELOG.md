@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Protocol Buffers contracts, gRPC servers with health and reflection in catalog-service and
   customer-service, and buf lint and breaking-change checks in CI.
 
+- Phase 2, step 1: catalog-service with the Product aggregate, REST API with problem details,
+  JPA persistence with Flyway and the GetProducts gRPC endpoint, as the reference implementation
+  for the other services.
+
 ### Changed
 
 - The Maven Enforcer no longer runs the dependency convergence rule.

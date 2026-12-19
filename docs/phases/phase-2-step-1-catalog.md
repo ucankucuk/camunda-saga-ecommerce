@@ -1,18 +1,11 @@
 # Phase 2, Step 1: catalog-service (Product aggregate, REST, gRPC)
 
-> Phase 2 is written test-first. This page explains **what** to build and **why**; the acceptance
-> tests define **what is correct**. The step is done when all tests pass without changing them.
+> catalog-service is the **reference implementation** of phase 2. This page explains what it
+> contains and why, so that the other services can follow the same approach. The acceptance tests
+> were written first and define what is correct. See the code map in
+> [services/catalog-service/README.md](../../services/catalog-service/README.md).
 
-## 0. Getting started
-
-```bash
-git fetch origin
-git checkout -b feat/catalog-product origin/claude/project-thread-hae8hs
-./mvnw -pl services/catalog-service -am verify
-```
-
-The first build does **not compile**: the tests use classes that do not exist yet. In TDD this is the
-first "red". The compiler errors list the types and methods to write.
+## 0. Tests
 
 | Test | Verifies |
 |---|---|
@@ -22,9 +15,8 @@ first "red". The compiler errors list the types and methods to write.
 | `adapter/in/grpc/CatalogGrpcServiceTests` | gRPC `GetProducts` over a real channel |
 | `ArchitectureTest` | Hexagonal rules from phase 1 |
 
-Work from the inside out: **domain → application → persistence → REST → gRPC**, and run only the
-tests of the layer you are working on, for example
-`./mvnw -pl services/catalog-service test -Dtest='SkuTest,MoneyTest,ProductTest'`.
+The commits on this step follow the layers from the inside out: tests, domain, application,
+persistence, REST, gRPC. Building another service in the same order keeps every step small.
 
 ## 1. Domain (`...catalog.domain`)
 
@@ -89,7 +81,11 @@ Override `getProducts`: convert ids (non-UUID → `Status.INVALID_ARGUMENT` via
 `missing_product_ids`, send the price as `saga.common.v1.Money` (`amount_minor`). The generated
 proto class is also called `Product`; use a fully qualified name for one of them.
 
-## 6. Finish
+## 6. Applying the template to another service
 
-Run `./mvnw spotless:apply` and `./mvnw -pl services/catalog-service -am verify`, commit in small
-steps (`feat(catalog): ...`), and open a pull request against `main`.
+1. Write the acceptance tests for the new aggregate first (copy the structure of the catalog tests).
+2. Domain: value objects and the aggregate, with `create` and `restore`.
+3. Application: inbound ports with command records, outbound repository port, service.
+4. Persistence: Flyway migration, JPA entity, Spring Data repository, mapping adapter.
+5. REST: DTOs, controller, problem details advice.
+6. gRPC, where the service provides an internal query API.
