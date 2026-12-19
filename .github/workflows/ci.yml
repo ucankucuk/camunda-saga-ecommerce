@@ -54,13 +54,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Breaking-change detection needs contracts on the base branch to compare against.
-      - name: Check whether the base branch has contracts
+      # Breaking-change detection compares against the contracts of the base branch. They are
+      # exported into a directory because buf cannot clone this repository (SHA-256 object
+      # format, private) as a git input.
+      - name: Export base branch contracts
         id: base
         if: github.event_name == 'pull_request'
         run: |
           if git cat-file -e "origin/${{ github.base_ref }}:libs/grpc-contracts/buf.yaml" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/base"
+            git archive "origin/${{ github.base_ref }}" libs/grpc-contracts | tar -x -C "$RUNNER_TEMP/base"
             echo "has_contracts=true" >> "$GITHUB_OUTPUT"
+            echo "path=$RUNNER_TEMP/base/libs/grpc-contracts" >> "$GITHUB_OUTPUT"
           else
             echo "has_contracts=false" >> "$GITHUB_OUTPUT"
           fi
@@ -72,7 +77,7 @@ jobs:
           lint: true
           format: true
           breaking: ${{ steps.base.outputs.has_contracts == 'true' }}
-          breaking_against: ${{ github.event.repository.clone_url }}#branch=${{ github.base_ref }},subdir=libs/grpc-contracts
+          breaking_against: ${{ steps.base.outputs.path }}
           push: false
           # The job token is read-only, so results stay in the job summary instead of a PR comment
           pr_comment: false
