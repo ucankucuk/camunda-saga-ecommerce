@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 2, step 2: customer-service with the Customer aggregate (email and postal address value
   objects, block and unblock), REST API, JPA persistence with an embedded address and the
   GetCustomer gRPC endpoint.
+- Phase 2, step 3: inventory-service with the StockItem aggregate, idempotent stock reservations
+  and releases, a REST API that reports insufficient stock as problem details, and JPA persistence
+  of the reservations as an element collection.
 
 ### Changed
 
