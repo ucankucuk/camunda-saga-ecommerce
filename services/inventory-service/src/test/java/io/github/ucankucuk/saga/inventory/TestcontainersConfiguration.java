@@ -8,7 +8,7 @@ import org.testcontainers.utility.DockerImageName;
 
 /** Starts a throw-away PostgreSQL container and wires it into the Spring context. */
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
 
     @Bean
     @ServiceConnection
