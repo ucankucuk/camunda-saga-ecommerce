@@ -15,6 +15,11 @@ spring:
   flyway:
     locations: classpath:db/migration
 
+payment:
+  fake-gateway:
+    # The fake payment provider declines larger amounts, to make a payment fail on purpose
+    approval-limit: ${PAYMENT_APPROVAL_LIMIT:10000}
+
 server:
   port: ${SERVER_PORT:8083}
   shutdown: graceful
