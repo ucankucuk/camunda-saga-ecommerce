@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 2, step 1: catalog-service with the Product aggregate, REST API with problem details,
   JPA persistence with Flyway and the GetProducts gRPC endpoint, as the reference implementation
   for the other services.
+- Phase 2, step 2: customer-service with the Customer aggregate (email and postal address value
+  objects, block and unblock), REST API, JPA persistence with an embedded address and the
+  GetCustomer gRPC endpoint.
 
 ### Changed
 
