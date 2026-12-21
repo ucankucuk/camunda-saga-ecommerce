@@ -55,7 +55,7 @@ services:
   # wal_level=logical is needed by Debezium (phase 5).
   # ---------------------------------------------------------------------------
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: saga-postgres
     command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=10", "-c", "max_wal_senders=10"]
     environment:
