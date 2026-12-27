@@ -14,6 +14,14 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+  grpc:
+    client:
+      # Internal synchronous queries over gRPC (ADR-0008)
+      channel:
+        catalog:
+          target: ${CATALOG_GRPC_TARGET:static://localhost:9088}
+        customer:
+          target: ${CUSTOMER_GRPC_TARGET:static://localhost:9087}
 
 server:
   port: ${SERVER_PORT:8081}
@@ -39,3 +47,13 @@ info:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+
+order:
+  clients:
+    # Every gRPC call has a deadline: a slow dependency fails fast with 503 instead of
+    # holding the request thread.
+    catalog:
+      deadline: ${CATALOG_GRPC_DEADLINE:2s}
+    customer:
+      deadline: ${CUSTOMER_GRPC_DEADLINE:2s}
