@@ -28,6 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 2, step 4: payment-service with the Payment state machine (authorize, capture, cancel,
   refund), one idempotent payment per order, a payment gateway port with a fake provider that
   declines amounts above a configurable limit, and a REST API.
+- Phase 2, step 5: shipping-service with the Shipment state machine (create, dispatch, deliver,
+  cancel), one idempotent shipment per order, a carrier port with a fake carrier that hands out
+  tracking numbers, and a REST API that refuses to cancel a dispatched shipment.
+- Phase 2, step 6: order-service with the Order aggregate (catalog price snapshots, confirm and
+  reject), gRPC clients for catalog-service and customer-service with per-call deadlines and status
+  code mapping, idempotent placement with an Idempotency-Key header, and a REST API.
 
 ### Changed
 
